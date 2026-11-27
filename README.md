@@ -29,3 +29,5 @@ The available report text says “No errors were detected” but last week I cha
 ## Homework 5
 
 Added Homework 5 to my projects page where it  compares and critiques  the California Wildlife Center and Milo Foundation websites, focusing on how proximity and similarity affect usability.
+# Milestone 4: JavaScript Added 
+For Milestone 4, I added JavaScript interactions to make my website more interactive and user-friendly. I created a mobile navigation menu that opens and closes when clicked, added form validation to my Contact Me section to check for missing information and display error messages, and included an optional API feature that displays random dog photos. I also learned how to use event listeners, DOM manipulation, and JavaScript to make changes happen on my website without having to reload the page. 

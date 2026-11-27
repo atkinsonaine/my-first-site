@@ -13,13 +13,19 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
     <nav class="menu-bar" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="../about-me/about.html">About me</a>
-        <a href="../about-me/about.html#contact-section">Contact Me</a>
-        <a href="../projects/projects.html">Projects</a>
-        <a href="#kilo-chihuahua">Kilo</a>
-        <a href="#dean-snowshoe-cat">Dean</a>
-        <a href="#philly-white-pitbull">Philly</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" hidden>
+            <span>Menu</span>
+            <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div class="menu-links" id="primary-menu">
+            <a href="#home">Home</a>
+            <a href="../about-me/about.html">About me</a>
+            <a href="../about-me/about.html#contact-section">Contact Me</a>
+            <a href="../projects/projects.html">Projects</a>
+            <a href="#kilo-chihuahua">Kilo</a>
+            <a href="#dean-snowshoe-cat">Dean</a>
+            <a href="#philly-white-pitbull">Philly</a>
+        </div>
     </nav>
 </header>
 <main id="main-content" tabindex="-1">
@@ -33,9 +39,12 @@
     <p class="intro-text">Welcome to my very first website! Here, you’ll find my projects, homework assignments, information about me, what I’ve learned in class, and fun facts about my pets and their personalities. Through this website, you’ll explore the basic structure and fundamentals of web development and see how I’ve applied what I’ve learned to create this site. Eventually, I’ll use these skills to build a more advanced website for my final project, showcasing everything I’ve learned throughout my journey.
          But first, let’s introduce my pets! :)
 </p>
+    <button class="pet-facts-toggle" type="button" aria-expanded="false" aria-controls="pet-facts">
+        Show pet facts
+    </button>
 </div>
 </div>
-<div class="kilo-chihuahua-section">
+<div class="kilo-chihuahua-section" id="pet-facts">
     <div class="kilo-chihuahua-layout">
         <h2 id="kilo-chihuahua" class="kilo-chihuahua-heading">
             This is my Chihuahua his name is Kilo
@@ -118,6 +127,20 @@
         </div>
     </div>
 </div>
+    <section class="interactive-section" aria-labelledby="interactive-heading">
+        <h2 id="interactive-heading">Interactive Pet Corner</h2>
+        <button id="messageButton" type="button">Send a thank-you message</button>
+        <p id="message" aria-live="polite"></p>
+
+        <label for="petInput">If you had to choose one of my pets, which one would you choose?</label>
+        <input id="petInput" type="text">
+
+        <h3>Add your favorite animal</h3>
+        <label for="favoriteInput">Favorite animal</label>
+        <input id="favoriteInput" type="text">
+        <button id="addButton" type="button">Add animal</button>
+        <ul id="favoriteList" aria-live="polite"></ul>
+    </section>
 </main>
     <div class="back-to-top-wrap">
         <a class="back-to-top" href="#home">Back to top</a>
@@ -126,6 +149,7 @@
 
     <p>Made by Aine</p>
 </footer>
+    <script src="../script.js"></script>
 </body>
 
 </html>
