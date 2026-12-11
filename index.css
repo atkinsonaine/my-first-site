@@ -13,6 +13,15 @@
     --color-border: #6b3a78;
 }
 
+/* Keep the site completely still while preserving hover and focus states. */
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
 /* Shared styles */
 body.home-page,
 body.about-page,
@@ -383,6 +392,7 @@ body.about-page {
 
 .contact-form input[type="text"],
 .contact-form input[type="email"],
+.contact-form input[type="tel"],
 .contact-form textarea {
     box-sizing: border-box;
     width: 100%;
@@ -542,7 +552,6 @@ body.homework2-page {
     color: #54285f;
     font-weight: bold;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .homework2-page .top-nav {
@@ -952,11 +961,18 @@ body.projects-page {
     color: var(--color-text);
     text-decoration: none;
     box-shadow: 0 4px 12px #54285f18;
-    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .project-card strong {
     font-size: 1.2rem;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+    border-color: var(--color-primary);
+    background-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #54285f28;
 }
 
 .back-links {
@@ -1232,6 +1248,13 @@ body.projects-page {
     width: 80%;
     max-width: 400px;
     border: 2px solid #ccc;
+    border-radius: 8px;
+}
+
+#random-dog-image {
+    max-width: 100%;
+    width: 400px;
+    height: auto;
     border-radius: 8px;
 }
 

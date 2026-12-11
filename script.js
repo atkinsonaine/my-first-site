@@ -61,6 +61,43 @@ if (messageButton && message) {
     });
 }
 
+const randomDogButton = document.getElementById("random-dog-button");
+const randomDogStatus = document.getElementById("random-dog-status");
+const randomDogImage = document.getElementById("random-dog-image");
+
+if (randomDogButton && randomDogStatus && randomDogImage) {
+    randomDogButton.addEventListener("click", () => {
+        randomDogButton.disabled = true;
+        randomDogStatus.textContent = "Loading a dog photo...";
+
+        fetch("https://dog.ceo/api/breeds/image/random")
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Dog photo request failed: ${response.status}`);
+                }
+
+                return response.json();
+            })
+            .then((data) => {
+                if (data.status !== "success" || typeof data.message !== "string") {
+                    throw new Error("Dog photo API returned an invalid response.");
+                }
+
+                randomDogImage.src = data.message;
+                randomDogImage.hidden = false;
+                randomDogStatus.textContent = "Random dog photo loaded.";
+            })
+            .catch((error) => {
+                console.error("Could not load a random dog photo.", error);
+                randomDogImage.hidden = true;
+                randomDogStatus.textContent = "Could not load a dog photo. Please try again later.";
+            })
+            .finally(() => {
+                randomDogButton.disabled = false;
+            });
+    });
+}
+
 
 // STYLE CHANGES WHEN TYPING
 
@@ -111,16 +148,20 @@ if (contactForm && contactStatus) {
     const requiredFields = [
         { input: contactForm.elements.namedItem("name"), error: document.getElementById("name-error") },
         { input: contactForm.elements.namedItem("email"), error: document.getElementById("email-error") },
+        { input: contactForm.elements.namedItem("phone"), error: document.getElementById("phone-error") },
         { input: contactForm.elements.namedItem("message"), error: document.getElementById("message-error") }
-    ].filter((field) => field.input instanceof HTMLInputElement || field.input instanceof HTMLTextAreaElement);
+    ].filter((field) =>
+        (field.input instanceof HTMLInputElement || field.input instanceof HTMLTextAreaElement) &&
+        field.error instanceof HTMLElement
+    );
 
     const getFieldError = (input) => {
         if (input.value.trim() === "") {
             return "This field is required.";
         }
 
-        if (input.type === "email" && !input.validity.valid) {
-            return "Please enter a valid email address.";
+        if (input.type === "email" && input.validity.typeMismatch) {
+            return "Enter an email address in the format name@example.com.";
         }
 
         return "";
@@ -135,10 +176,8 @@ if (contactForm && contactStatus) {
 
     requiredFields.forEach((field) => {
         field.input.addEventListener("input", () => {
-            const hasError = field.input.getAttribute("aria-invalid") === "true";
-            if (hasError) {
-                updateFieldError(field, true);
-            }
+            field.input.setAttribute("aria-invalid", "false");
+            field.error.textContent = "";
         });
     });
 
@@ -156,12 +195,14 @@ if (contactForm && contactStatus) {
         const formData = new FormData(contactForm);
         const name = formData.get("name");
         const email = formData.get("email");
+        const phone = formData.get("phone");
         const reply = formData.get("reply") || "Not specified";
         const message = formData.get("message");
         const subject = `Website message from ${name}`;
         const body = [
             `Name: ${name}`,
             `Email: ${email}`,
+            `Phone: ${phone}`,
             `Preferred reply method: ${reply}`,
             "",
             "Message:",
