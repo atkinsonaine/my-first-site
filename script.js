@@ -213,7 +213,7 @@ if (contactForm && contactStatus) {
             }
 
             submittedForm.reset();
-            status.textContent = "Thanks! Your message was sent.";
+            status.textContent = "Thanks! Your message was submitted successfully and will be forwarded to your configured email.";
         } catch {
             status.textContent = "Your message couldn't be sent. Please try again.";
         } finally {
