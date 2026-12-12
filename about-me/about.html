@@ -27,10 +27,14 @@
                 <img class="about-photo" src="../aine.jpg" alt="Aine">
             </div>
         </div>
-        <section id="contact-section" class="contact-section" aria-labelledby="contact-title">
-            <h2 id="contact-title" class="about-section-title">Contact Me</h2>
+        <section id="contact-section" class="contact-section" aria-labelledby="contact-form-title">
+            <h2 id="contact-form-title" class="about-section-title">Contact Me</h2>
             <p>Email Aine at <a href="mailto:aineatkinsonphoto@gmail.com">aineatkinsonphoto@gmail.com</a>.</p>
-            <form class="contact-form" method="post" novalidate>
+            <form class="contact-form"
+                  aria-labelledby="contact-form-title"
+                  action="https://formspree.io/f/YOUR_FORM_ID"
+                  method="POST"
+                  novalidate>
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" aria-describedby="name-error" aria-invalid="false" required>
                 <span class="field-error" id="name-error" aria-live="polite"></span>
@@ -59,7 +63,7 @@
 
                 <button type="submit">Send</button>
             </form>
-            <p id="contact-status" aria-live="polite"></p>
+            <p id="form-status" role="status"></p>
         </section>
     </main>
     <script src="../script.js"></script>

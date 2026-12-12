@@ -142,7 +142,7 @@ if (favoriteInput && addButton && favoriteList) {
 }
 
 const contactForm = document.querySelector(".contact-form");
-const contactStatus = document.getElementById("contact-status");
+const contactStatus = document.getElementById("form-status");
 
 if (contactForm && contactStatus) {
     const requiredFields = [
@@ -181,38 +181,43 @@ if (contactForm && contactStatus) {
         });
     });
 
-    contactForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+    contactForm.addEventListener("submit", async function (event) {
         contactStatus.replaceChildren();
 
         const invalidFields = requiredFields.filter((field) => updateFieldError(field, true));
 
         if (invalidFields.length > 0) {
+            event.preventDefault();
             invalidFields[0].input.focus();
             return;
         }
 
-        const formData = new FormData(contactForm);
-        const name = formData.get("name");
-        const email = formData.get("email");
-        const phone = formData.get("phone");
-        const reply = formData.get("reply") || "Not specified";
-        const message = formData.get("message");
-        const subject = `Website message from ${name}`;
-        const body = [
-            `Name: ${name}`,
-            `Email: ${email}`,
-            `Phone: ${phone}`,
-            `Preferred reply method: ${reply}`,
-            "",
-            "Message:",
-            message
-        ].join("\n");
-        const emailLink = document.createElement("a");
+        event.preventDefault();
 
-        emailLink.href = `mailto:aineatkinsonphoto@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        emailLink.textContent = "Open your email app to send your message";
+        const submittedForm = event.currentTarget;
+        const status = document.querySelector("#form-status");
+        const sendButton = submittedForm.querySelector('button[type="submit"]');
 
-        contactStatus.replaceChildren(emailLink);
+        sendButton.disabled = true;
+        status.textContent = "Sending your message…";
+
+        try {
+            const response = await fetch(submittedForm.action, {
+                method: "POST",
+                body: new FormData(submittedForm),
+                headers: { Accept: "application/json" }
+            });
+
+            if (!response.ok) {
+                throw new Error("Form submission failed");
+            }
+
+            submittedForm.reset();
+            status.textContent = "Thanks! Your message was sent.";
+        } catch {
+            status.textContent = "Your message couldn't be sent. Please try again.";
+        } finally {
+            sendButton.disabled = false;
+        }
     });
 }
